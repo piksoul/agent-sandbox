@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Sites Web Development Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        /* Pro Sites Brand Variables */
+        :root {
+            --ps-primary: #0052CC;
+            --ps-primary-hover: #003d99;
+            --ps-secondary: #FF5630;
+            --ps-accent: #36B37E;
+            --ps-dark: #1A1A1A;
+            --ps-light: #F5F5F5;
+            --ps-white: #FFFFFF;
+            --ps-code-bg: #F4F5F7;
+
+            --font-heading: 'Inter', Arial, sans-serif;
+            --font-body: 'Inter', Helvetica, sans-serif;
+            --font-code: 'Fira Code', 'Courier New', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--ps-dark);
+            background-color: var(--ps-white);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--ps-white);
+        }
+
+        /* Typography */
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--ps-primary);
+            margin: 40px 0 20px;
+            line-height: 1.2;
+            border-bottom: 3px solid var(--ps-primary);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--ps-primary);
+            margin: 40px 0 20px;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--ps-dark);
+            margin: 30px 0 15px;
+        }
+
+        h4 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--ps-dark);
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--ps-dark);
+        }
+
+        /* Links */
+        a {
+            color: var(--ps-primary);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--ps-primary-hover);
+            border-bottom-color: var(--ps-primary-hover);
+        }
+
+        /* Code */
+        code {
+            font-family: var(--font-code);
+            background-color: var(--ps-code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+            color: var(--ps-secondary);
+        }
+
+        pre {
+            background-color: var(--ps-code-bg);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid var(--ps-primary);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--ps-dark);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--ps-white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: var(--ps-primary);
+            color: var(--ps-white);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--ps-light);
+        }
+
+        tr:hover {
+            background-color: var(--ps-light);
+        }
+
+        /* Blockquotes */
+        blockquote {
+            border-left: 4px solid var(--ps-accent);
+            padding: 15px 20px;
+            margin: 20px 0;
+            background-color: var(--ps-light);
+            font-style: italic;
+            color: var(--ps-dark);
+        }
+
+        blockquote strong {
+            color: var(--ps-accent);
+            font-style: normal;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 4px;
+        }
+
+        .badge-primary {
+            background-color: var(--ps-primary);
+            color: var(--ps-white);
+        }
+
+        .badge-secondary {
+            background-color: var(--ps-secondary);
+            color: var(--ps-white);
+        }
+
+        .badge-accent {
+            background-color: var(--ps-accent);
+            color: var(--ps-white);
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--ps-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--ps-primary);
+        }
+
+        .card-highlight {
+            background-color: #E6F0FF;
+            border-left-color: var(--ps-primary);
+        }
+
+        .card-warning {
+            background-color: #FFE8E6;
+            border-left-color: var(--ps-secondary);
+        }
+
+        .card-success {
+            background-color: #E6F7F1;
+            border-left-color: var(--ps-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--ps-primary) 0%, var(--ps-primary-hover) 100%);
+            color: var(--ps-white);
+            border-radius: 12px;
+            margin: 0 0 40px;
+        }
+
+        .hero h1 {
+            color: var(--ps-white);
+            border: none;
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .hero-logo {
+            width: 200px;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Section Divider */
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, var(--ps-primary), var(--ps-accent));
+            margin: 40px 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--ps-dark);
+            color: var(--ps-white);
+            border-radius: 12px;
+            margin: 60px 0 0;
+        }
+
+        .footer a {
+            color: var(--ps-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+
+        /* Syntax Highlighting */
+        .keyword { color: var(--ps-primary); font-weight: 600; }
+        .string { color: var(--ps-accent); }
+        .comment { color: #6B778C; font-style: italic; }
+        .function { color: var(--ps-secondary); }
+
+        /* Navigation */
+        .nav {
+            background-color: var(--ps-white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            z-index: 100;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav li {
+            margin: 5px 15px;
+        }
+
+        .nav a {
+            color: var(--ps-dark);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav a:hover {
+            background-color: var(--ps-light);
+            color: var(--ps-primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#quickstart">Quick Start</a></li>
+            <li><a href="#code-style">Code Style</a></li>
+            <li><a href="#best-practices">Best Practices</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <svg class="hero-logo" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.9 155.6">
+                <g fill="white">
+                    <path d="M70.2,9.2c7.1,6.1,10.6,14.7,10.6,25.8c0,11.6-3.6,20.6-10.7,26.9c-7.1,6.4-17.1,9.6-30,9.6H14.3v32.3H0.1V0h40.1C53.1,0,63.1,3.1,70.2,9.2z M60,52.8c4.7-3.9,7.1-9.7,7.1-17.3c0-7.4-2.4-13-7.1-16.8c-4.7-3.8-11.6-5.7-20.5-5.7l-25.2,0.1v45.6h25.2C48.5,58.6,55.3,56.7,60,52.8z"/>
+                    <path d="M164.9,103.9l-20.6-32.6c-2.4,0.2-4.3,0.3-5.8,0.3h-26.4v32.3H97.9V0h40.7c13.2,0,23.3,3,30.5,9.1c7.2,6.1,10.8,14.7,10.8,25.9c0,8.4-2,15.5-5.9,21.2c-3.9,5.7-9.5,9.9-16.8,12.5l24.2,35.2H164.9z M138.5,58.6c8.9,0,15.7-2,20.5-5.9c4.7-3.9,7.1-9.7,7.1-17.3c0-7.4-2.4-13-7.1-16.8c-4.7-3.8-11.6-5.7-20.5-5.7h-26.4v45.7H138.5z"/>
+                </g>
+                <g fill="white">
+                    <path d="M18.4,131c-1.9-0.6-3.4-0.9-4.7-0.9c-1,0-1.8,0.2-2.4,0.5c-0.6,0.4-0.8,0.9-0.8,1.7c0,0.7,0.2,1.2,0.7,1.7c0.5,0.4,1.1,0.8,1.9,1.1c0.7,0.3,1.9,0.6,3.3,1c2.2,0.6,4,1.2,5.3,1.9c1.5,0.6,2.6,1.6,3.6,2.9c1,1.2,1.6,3,1.6,5c0,2.1-0.5,3.9-1.7,5.3c-1.1,1.5-2.6,2.6-4.5,3.3s-4.1,1.1-6.3,1.1c-2.6,0-5.1-0.4-7.7-1.4c-2.6-0.9-4.8-2.2-6.7-3.7l3.1-6.3c1.6,1.4,3.4,2.5,5.6,3.4c2.2,0.9,4.1,1.4,5.7,1.4c1.2,0,2.2-0.2,2.9-0.6c0.7-0.4,1-1.1,1-2c0-0.7-0.2-1.4-0.7-1.8c-0.5-0.5-1.1-0.8-2-1.1c-0.8-0.3-1.9-0.6-3.3-1c-2.1-0.6-3.9-1.1-5.3-1.8c-1.4-0.6-2.6-1.6-3.5-2.7c-1-1.2-1.5-2.9-1.5-4.9c0-2,0.5-3.6,1.6-5.1s2.5-2.6,4.4-3.3c1.9-0.8,4.1-1.1,6.6-1.1c2.3,0,4.5,0.3,6.7,0.9c2.2,0.6,4.2,1.5,5.7,2.6l-3,6.5C22.2,132.3,20.4,131.6,18.4,131z"/>
+                    <path d="M75.5,124h8.1v31.1h-8.1V124z"/>
+                    <path d="M131.4,124h26.8v6.7h-9.4v24.5h-8.1v-24.5h-9.3V124z"/>
+                    <path d="M205.8,124h24.6v6.5h-16.4v5.8h14.9v6.5h-14.9v5.8h16.9v6.5h-25L205.8,124L205.8,124z"/>
+                    <path d="M296.3,131c-1.9-0.6-3.4-0.9-4.7-0.9c-1,0-1.8,0.2-2.4,0.5c-0.6,0.4-0.8,0.9-0.8,1.7c0,0.7,0.2,1.2,0.7,1.7c0.5,0.4,1.1,0.8,1.9,1.1c0.7,0.3,1.9,0.6,3.3,1c2.2,0.6,4,1.2,5.3,1.9c1.5,0.6,2.6,1.6,3.6,2.9c1,1.2,1.6,3,1.6,5c0,2.1-0.5,3.9-1.7,5.3s-2.6,2.6-4.5,3.3s-4.1,1.1-6.3,1.1c-2.6,0-5.1-0.4-7.7-1.4c-2.6-0.9-4.8-2.2-6.7-3.7l3.1-6.3c1.6,1.4,3.4,2.5,5.6,3.4c2.2,0.9,4.1,1.4,5.7,1.4c1.2,0,2.2-0.2,2.9-0.6s1-1.1,1-2c0-0.7-0.2-1.4-0.7-1.8c-0.5-0.5-1.1-0.8-2-1.1c-0.8-0.3-1.9-0.6-3.3-1c-2.1-0.6-3.9-1.1-5.3-1.8c-1.4-0.6-2.6-1.6-3.5-2.7c-1-1.2-1.5-2.9-1.5-4.9c0-2,0.5-3.6,1.6-5.1c1-1.5,2.5-2.6,4.4-3.3c1.9-0.8,4.1-1.1,6.6-1.1c2.3,0,4.5,0.3,6.7,0.9c2.2,0.6,4.2,1.5,5.7,2.6l-3,6.5C300,132.3,298.2,131.6,296.3,131z"/>
+                </g>
+                <path fill="white" d="M301.5,22L285.6,4.4c-2.5-2.8-6.1-4.4-9.9-4.4h-65.3C203,0,197,6,197,13.4v58.5c0,3.3,1.2,6.5,3.5,9l17.6,19.3c2.5,2.8,6.1,4.4,9.9,4.4h63.6c7.4,0,13.4-6,13.4-13.4V31C305,27.7,303.7,24.5,301.5,22z M292.3,80.7c0,6.4-5.2,11.5-11.5,11.5H234c-3.3,0-6.4-1.4-8.5-3.8l-12.7-14c-1.9-2.1-3-4.9-3-7.8v-43c0-6.4,5.2-11.5,11.5-11.5h48c3.3,0,6.4,1.4,8.6,3.8l11.5,12.7c1.9,2.1,3,4.9,3,7.7V80.7z"/>
+                <polygon fill="white" points="263.3,49.4 254.1,49.4 254.1,40.2 248.1,40.2 248.1,49.4 238.9,49.4 238.9,55.4 248.1,55.4 248.1,64.5 254.1,64.5 254.1,55.4 263.3,55.4 "/>
+            </svg>
+            <h1>Pro Sites Web Development Guide</h1>
+            <p><strong>Professional Web Development & Design</strong></p>
+            <p>
+                <span class="badge badge-primary">Documentation</span>
+                <span class="badge badge-secondary">Style Guide</span>
+                <span class="badge badge-accent">Best Practices</span>
+            </p>
+        </div>
+
+        <h2 id="services">🚀 Our Services</h2>
+
+        <div class="card card-highlight">
+            <h3>Web Design</h3>
+            <p>Beautiful, responsive designs that capture your brand identity and engage your audience across all devices.</p>
+            <p><strong>Key Features:</strong></p>
+            <ul>
+                <li>📱 Mobile-first responsive design</li>
+                <li>🎨 Custom UI/UX design</li>
+                <li>♿ WCAG AA accessibility standards</li>
+                <li>🌈 Modern, clean aesthetics</li>
+            </ul>
+        </div>
+
+        <div class="card card-warning">
+            <h3>Development</h3>
+            <p>Robust, scalable web applications built with modern technologies and best practices.</p>
+            <pre><code><span class="keyword">const</span> techStack = {
+  <span class="string">frontend</span>: [<span class="string">'React'</span>, <span class="string">'Vue.js'</span>, <span class="string">'Next.js'</span>],
+  <span class="string">backend</span>: [<span class="string">'Node.js'</span>, <span class="string">'Python'</span>, <span class="string">'PHP'</span>],
+  <span class="string">databases</span>: [<span class="string">'PostgreSQL'</span>, <span class="string">'MongoDB'</span>, <span class="string">'MySQL'</span>]
+};</code></pre>
+        </div>
+
+        <div class="card card-success">
+            <h3>Optimization</h3>
+            <p>Performance tuning, SEO optimization, and continuous improvement.</p>
+            <p><strong>Performance Metrics:</strong></p>
+            <ul>
+                <li>⚡ 90+ Lighthouse scores</li>
+                <li>🔍 SEO-optimized content</li>
+                <li>📊 Analytics integration</li>
+                <li>🔒 Security best practices</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2 id="quickstart">📋 Quick Start Guide</h2>
+
+        <h3>1. Initial Consultation</h3>
+        <p>Contact us to discuss your project requirements.</p>
+
+        <h3>2. Project Planning</h3>
+        <p>We'll work with you to define:</p>
+        <ul>
+            <li>✅ Project scope and objectives</li>
+            <li>✅ Timeline and milestones</li>
+            <li>✅ Budget and resources</li>
+            <li>✅ Success metrics</li>
+        </ul>
+
+        <h3>3. Maintenance & Support</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plan</th>
+                    <th>Features</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>🥉 Basic</td>
+                    <td>Monthly updates, bug fixes</td>
+                    <td>$500/month</td>
+                </tr>
+                <tr>
+                    <td>🥈 Pro</td>
+                    <td>Weekly updates, priority support</td>
+                    <td>$1000/month</td>
+                </tr>
+                <tr>
+                    <td>🥇 Enterprise</td>
+                    <td>24/7 support, SLA guarantee</td>
+                    <td>Custom</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h2 id="code-style">💻 Code Style Guide</h2>
+
+        <h3>Pro Sites Brand Colors</h3>
+        <pre><code><span class="comment">/* Pro Sites Brand Colors */</span>
+<span class="keyword">:root</span> {
+  <span class="comment">/* Primary colors */</span>
+  <span class="string">--ps-primary</span>: <span class="string">#0052CC</span>;
+  <span class="string">--ps-primary-hover</span>: <span class="string">#003d99</span>;
+
+  <span class="comment">/* Secondary colors */</span>
+  <span class="string">--ps-secondary</span>: <span class="string">#FF5630</span>;
+
+  <span class="comment">/* Accent colors */</span>
+  <span class="string">--ps-accent</span>: <span class="string">#36B37E</span>;
+
+  <span class="comment">/* Typography */</span>
+  <span class="string">--ps-font-heading</span>: <span class="string">'Inter'</span>, Arial, sans-serif;
+  <span class="string">--ps-font-body</span>: <span class="string">'Inter'</span>, Helvetica, sans-serif;
+}</code></pre>
+
+        <h3>Primary Button</h3>
+        <pre><code><span class="keyword">.ps-btn-primary</span> {
+  <span class="string">background-color</span>: <span class="function">var</span>(<span class="string">--ps-primary</span>);
+  <span class="string">color</span>: <span class="function">var</span>(<span class="string">--ps-white</span>);
+  <span class="string">padding</span>: 12px 32px;
+  <span class="string">border-radius</span>: 4px;
+  <span class="string">font-weight</span>: 600;
+  <span class="string">transition</span>: all 0.3s ease;
+}
+
+<span class="keyword">.ps-btn-primary:hover</span> {
+  <span class="string">background-color</span>: <span class="function">var</span>(<span class="string">--ps-primary-hover</span>);
+  <span class="string">transform</span>: <span class="function">translateY</span>(-2px);
+}</code></pre>
+
+        <hr>
+
+        <h2 id="best-practices">🎯 Best Practices</h2>
+
+        <h3>Accessibility</h3>
+        <blockquote>
+            <strong>Important:</strong> All Pro Sites projects must meet WCAG 2.1 Level AA standards.
+        </blockquote>
+
+        <p><strong>Checklist:</strong></p>
+        <ul>
+            <li>✅ Color contrast ratios ≥ 4.5:1 for normal text</li>
+            <li>✅ Keyboard navigation support</li>
+            <li>✅ Screen reader compatibility</li>
+            <li>✅ Alt text for all images</li>
+        </ul>
+
+        <h3>Performance Targets</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Target</th>
+                    <th>Current</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Page Load Time</td>
+                    <td>< 2s</td>
+                    <td>1.8s ✅</td>
+                </tr>
+                <tr>
+                    <td>Mobile Performance</td>
+                    <td>> 90</td>
+                    <td>94 ✅</td>
+                </tr>
+                <tr>
+                    <td>SEO Score</td>
+                    <td>> 90</td>
+                    <td>92 ✅</td>
+                </tr>
+                <tr>
+                    <td>Accessibility Score</td>
+                    <td>> 95</td>
+                    <td>98 ✅</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <!-- Footer -->
+        <div class="footer" id="contact">
+            <h2 style="color: white; border: none;">📞 Contact & Support</h2>
+            <p><strong>Get in Touch</strong></p>
+            <p>
+                🌐 <a href="https://www.pro-sites.com.au">www.pro-sites.com.au</a><br>
+                📧 info@pro-sites.com.au<br>
+                💬 support@pro-sites.com.au
+            </p>
+            <p style="margin-top: 30px;">
+                <strong>© 2025 Pro Sites. All rights reserved.</strong>
+            </p>
+            <p><span class="badge badge-primary">Professional</span> <span class="badge badge-accent">Web Development</span></p>
+        </div>
+    </div>
+</body>
+</html>

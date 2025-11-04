@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Sites Component Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           Pro Sites CSS Component Library
+           Version 1.0.0
+           ======================================== */
+
+        /* === BRAND VARIABLES === */
+        :root {
+            /* Primary Colors */
+            --ps-primary: #0052CC;
+            --ps-primary-hover: #003d99;
+            --ps-primary-active: #002b66;
+            --ps-primary-light: #E6F0FF;
+
+            /* Secondary Colors */
+            --ps-secondary: #FF5630;
+            --ps-secondary-hover: #DE350B;
+            --ps-secondary-active: #BF2600;
+            --ps-secondary-light: #FFE8E6;
+
+            /* Accent Colors */
+            --ps-accent: #36B37E;
+            --ps-accent-hover: #2A9D68;
+            --ps-accent-active: #1F7F4F;
+            --ps-accent-light: #E6F7F1;
+
+            /* Neutrals */
+            --ps-dark: #1A1A1A;
+            --ps-gray-900: #333333;
+            --ps-gray-700: #666666;
+            --ps-gray-500: #999999;
+            --ps-gray-300: #CCCCCC;
+            --ps-gray-100: #E0E0E0;
+            --ps-light: #F5F5F5;
+            --ps-white: #FFFFFF;
+
+            /* Semantic Colors */
+            --ps-success: #36B37E;
+            --ps-warning: #FFAB00;
+            --ps-error: #DE350B;
+            --ps-info: #0052CC;
+
+            /* Typography */
+            --ps-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --ps-font-size-xs: 12px;
+            --ps-font-size-sm: 14px;
+            --ps-font-size-base: 16px;
+            --ps-font-size-lg: 18px;
+            --ps-font-size-xl: 20px;
+            --ps-font-size-2xl: 24px;
+            --ps-font-size-3xl: 32px;
+            --ps-font-size-4xl: 42px;
+
+            /* Spacing */
+            --ps-space-xs: 4px;
+            --ps-space-sm: 8px;
+            --ps-space-md: 16px;
+            --ps-space-lg: 24px;
+            --ps-space-xl: 32px;
+            --ps-space-2xl: 48px;
+
+            /* Border Radius */
+            --ps-radius-sm: 4px;
+            --ps-radius-md: 8px;
+            --ps-radius-lg: 12px;
+            --ps-radius-full: 9999px;
+
+            /* Shadows */
+            --ps-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --ps-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --ps-shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --ps-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+            /* Transitions */
+            --ps-transition-fast: 150ms ease;
+            --ps-transition-base: 250ms ease;
+            --ps-transition-slow: 350ms ease;
+        }
+
+        /* === RESET & BASE STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--ps-font-family);
+            font-size: var(--ps-font-size-base);
+            line-height: 1.6;
+            color: var(--ps-dark);
+            background-color: var(--ps-light);
+            padding: var(--ps-space-2xl) var(--ps-space-md);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--ps-white);
+            padding: var(--ps-space-2xl);
+            border-radius: var(--ps-radius-lg);
+            box-shadow: var(--ps-shadow-lg);
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: var(--ps-space-md);
+            color: var(--ps-primary);
+        }
+
+        h1 { font-size: var(--ps-font-size-4xl); }
+        h2 { font-size: var(--ps-font-size-3xl); margin-top: var(--ps-space-2xl); }
+        h3 { font-size: var(--ps-font-size-2xl); margin-top: var(--ps-space-xl); }
+        h4 { font-size: var(--ps-font-size-xl); }
+
+        p {
+            margin-bottom: var(--ps-space-md);
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background-color: var(--ps-light);
+            padding: 2px 6px;
+            border-radius: var(--ps-radius-sm);
+            font-size: 14px;
+            color: var(--ps-secondary);
+        }
+
+        /* === COMPONENT SECTION === */
+        .component-section {
+            margin-bottom: var(--ps-space-2xl);
+            padding: var(--ps-space-xl);
+            background: var(--ps-light);
+            border-radius: var(--ps-radius-md);
+            border-left: 4px solid var(--ps-primary);
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--ps-space-md);
+            margin: var(--ps-space-lg) 0;
+        }
+
+        .component-example {
+            padding: var(--ps-space-lg);
+            background: var(--ps-white);
+            border-radius: var(--ps-radius-md);
+            border: 1px solid var(--ps-gray-100);
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+
+        .ps-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--ps-space-sm);
+            padding: 12px 24px;
+            font-family: var(--ps-font-family);
+            font-size: var(--ps-font-size-base);
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            border: 2px solid transparent;
+            border-radius: var(--ps-radius-sm);
+            cursor: pointer;
+            transition: all var(--ps-transition-base);
+            white-space: nowrap;
+        }
+
+        .ps-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--ps-shadow-md);
+        }
+
+        .ps-btn:active {
+            transform: translateY(0);
+        }
+
+        .ps-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Button Variants */
+        .ps-btn-primary {
+            background-color: var(--ps-primary);
+            color: var(--ps-white);
+        }
+
+        .ps-btn-primary:hover {
+            background-color: var(--ps-primary-hover);
+        }
+
+        .ps-btn-secondary {
+            background-color: var(--ps-secondary);
+            color: var(--ps-white);
+        }
+
+        .ps-btn-secondary:hover {
+            background-color: var(--ps-secondary-hover);
+        }
+
+        .ps-btn-accent {
+            background-color: var(--ps-accent);
+            color: var(--ps-white);
+        }
+
+        .ps-btn-accent:hover {
+            background-color: var(--ps-accent-hover);
+        }
+
+        .ps-btn-outline-primary {
+            background-color: transparent;
+            color: var(--ps-primary);
+            border-color: var(--ps-primary);
+        }
+
+        .ps-btn-outline-primary:hover {
+            background-color: var(--ps-primary);
+            color: var(--ps-white);
+        }
+
+        .ps-btn-ghost {
+            background-color: transparent;
+            color: var(--ps-primary);
+        }
+
+        .ps-btn-ghost:hover {
+            background-color: var(--ps-primary-light);
+        }
+
+        /* Button Sizes */
+        .ps-btn-sm {
+            padding: 8px 16px;
+            font-size: var(--ps-font-size-sm);
+        }
+
+        .ps-btn-lg {
+            padding: 16px 32px;
+            font-size: var(--ps-font-size-lg);
+        }
+
+        /* Button Groups */
+        .ps-btn-group {
+            display: inline-flex;
+            gap: var(--ps-space-sm);
+        }
+
+        /* ========================================
+           CARDS
+           ======================================== */
+
+        .ps-card {
+            background: var(--ps-white);
+            border-radius: var(--ps-radius-md);
+            box-shadow: var(--ps-shadow-sm);
+            overflow: hidden;
+            transition: all var(--ps-transition-base);
+        }
+
+        .ps-card:hover {
+            box-shadow: var(--ps-shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .ps-card-header {
+            padding: var(--ps-space-lg);
+            background: var(--ps-light);
+            border-bottom: 2px solid var(--ps-gray-100);
+        }
+
+        .ps-card-body {
+            padding: var(--ps-space-lg);
+        }
+
+        .ps-card-footer {
+            padding: var(--ps-space-lg);
+            background: var(--ps-light);
+            border-top: 1px solid var(--ps-gray-100);
+        }
+
+        .ps-card-title {
+            font-size: var(--ps-font-size-xl);
+            font-weight: 600;
+            color: var(--ps-dark);
+            margin: 0;
+        }
+
+        .ps-card-text {
+            color: var(--ps-gray-700);
+            margin: 0;
+        }
+
+        /* Card Variants */
+        .ps-card-primary {
+            border-top: 4px solid var(--ps-primary);
+        }
+
+        .ps-card-secondary {
+            border-top: 4px solid var(--ps-secondary);
+        }
+
+        .ps-card-accent {
+            border-top: 4px solid var(--ps-accent);
+        }
+
+        .ps-card-highlight {
+            background: linear-gradient(135deg, var(--ps-primary) 0%, var(--ps-primary-hover) 100%);
+            color: var(--ps-white);
+        }
+
+        .ps-card-highlight .ps-card-title,
+        .ps-card-highlight .ps-card-text {
+            color: var(--ps-white);
+        }
+
+        /* ========================================
+           ALERTS
+           ======================================== */
+
+        .ps-alert {
+            padding: var(--ps-space-md) var(--ps-space-lg);
+            border-radius: var(--ps-radius-md);
+            border-left: 4px solid;
+            margin: var(--ps-space-md) 0;
+            display: flex;
+            align-items: start;
+            gap: var(--ps-space-md);
+        }
+
+        .ps-alert-icon {
+            font-size: var(--ps-font-size-xl);
+            flex-shrink: 0;
+        }
+
+        .ps-alert-content {
+            flex: 1;
+        }
+
+        .ps-alert-title {
+            font-weight: 600;
+            margin-bottom: var(--ps-space-xs);
+        }
+
+        .ps-alert-text {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Alert Variants */
+        .ps-alert-success {
+            background-color: var(--ps-accent-light);
+            border-left-color: var(--ps-accent);
+            color: var(--ps-accent-active);
+        }
+
+        .ps-alert-warning {
+            background-color: #FFF4E6;
+            border-left-color: var(--ps-warning);
+            color: #8B6914;
+        }
+
+        .ps-alert-error {
+            background-color: var(--ps-secondary-light);
+            border-left-color: var(--ps-error);
+            color: var(--ps-secondary-active);
+        }
+
+        .ps-alert-info {
+            background-color: var(--ps-primary-light);
+            border-left-color: var(--ps-info);
+            color: var(--ps-primary-active);
+        }
+
+        /* ========================================
+           BADGES
+           ======================================== */
+
+        .ps-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            font-size: var(--ps-font-size-sm);
+            font-weight: 600;
+            border-radius: var(--ps-radius-full);
+            white-space: nowrap;
+        }
+
+        .ps-badge-primary {
+            background-color: var(--ps-primary);
+            color: var(--ps-white);
+        }
+
+        .ps-badge-secondary {
+            background-color: var(--ps-secondary);
+            color: var(--ps-white);
+        }
+
+        .ps-badge-accent {
+            background-color: var(--ps-accent);
+            color: var(--ps-white);
+        }
+
+        .ps-badge-outline {
+            background-color: transparent;
+            border: 2px solid var(--ps-primary);
+            color: var(--ps-primary);
+        }
+
+        /* ========================================
+           FORMS
+           ======================================== */
+
+        .ps-form-group {
+            margin-bottom: var(--ps-space-lg);
+        }
+
+        .ps-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--ps-space-sm);
+            color: var(--ps-dark);
+        }
+
+        .ps-input,
+        .ps-textarea,
+        .ps-select {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: var(--ps-font-family);
+            font-size: var(--ps-font-size-base);
+            border: 2px solid var(--ps-gray-300);
+            border-radius: var(--ps-radius-sm);
+            transition: all var(--ps-transition-base);
+        }
+
+        .ps-input:focus,
+        .ps-textarea:focus,
+        .ps-select:focus {
+            outline: none;
+            border-color: var(--ps-primary);
+            box-shadow: 0 0 0 3px var(--ps-primary-light);
+        }
+
+        .ps-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .ps-checkbox,
+        .ps-radio {
+            width: 20px;
+            height: 20px;
+            margin-right: var(--ps-space-sm);
+            cursor: pointer;
+        }
+
+        /* ========================================
+           PROGRESS BARS
+           ======================================== */
+
+        .ps-progress {
+            height: 8px;
+            background-color: var(--ps-gray-100);
+            border-radius: var(--ps-radius-full);
+            overflow: hidden;
+        }
+
+        .ps-progress-bar {
+            height: 100%;
+            background-color: var(--ps-primary);
+            transition: width var(--ps-transition-slow);
+        }
+
+        .ps-progress-bar-accent {
+            background-color: var(--ps-accent);
+        }
+
+        .ps-progress-bar-secondary {
+            background-color: var(--ps-secondary);
+        }
+
+        /* ========================================
+           TOOLTIPS
+           ======================================== */
+
+        .ps-tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .ps-tooltip-text {
+            visibility: hidden;
+            background-color: var(--ps-dark);
+            color: var(--ps-white);
+            text-align: center;
+            padding: var(--ps-space-sm) var(--ps-space-md);
+            border-radius: var(--ps-radius-sm);
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: var(--ps-font-size-sm);
+            opacity: 0;
+            transition: opacity var(--ps-transition-base);
+        }
+
+        .ps-tooltip:hover .ps-tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* ========================================
+           UTILITY CLASSES
+           ======================================== */
+
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+
+        .mt-sm { margin-top: var(--ps-space-sm); }
+        .mt-md { margin-top: var(--ps-space-md); }
+        .mt-lg { margin-top: var(--ps-space-lg); }
+
+        .mb-sm { margin-bottom: var(--ps-space-sm); }
+        .mb-md { margin-bottom: var(--ps-space-md); }
+        .mb-lg { margin-bottom: var(--ps-space-lg); }
+
+        .flex { display: flex; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .flex-between { display: flex; align-items: center; justify-content: space-between; }
+        .flex-gap { gap: var(--ps-space-md); }
+
+        /* ========================================
+           HERO BANNER
+           ======================================== */
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--ps-primary) 0%, var(--ps-primary-hover) 100%);
+            color: var(--ps-white);
+            padding: var(--ps-space-2xl);
+            border-radius: var(--ps-radius-lg);
+            text-align: center;
+            margin-bottom: var(--ps-space-2xl);
+        }
+
+        .hero-banner h1 {
+            color: var(--ps-white);
+            margin-bottom: var(--ps-space-md);
+        }
+
+        .hero-banner p {
+            font-size: var(--ps-font-size-lg);
+            opacity: 0.95;
+        }
+
+        /* Logo Styles */
+        .logo {
+            height: 60px;
+            margin-bottom: var(--ps-space-md);
+            filter: brightness(0) invert(1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--ps-space-md);
+            }
+
+            .container {
+                padding: var(--ps-space-md);
+            }
+
+            h1 {
+                font-size: var(--ps-font-size-3xl);
+            }
+
+            h2 {
+                font-size: var(--ps-font-size-2xl);
+            }
+
+            .component-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ps-btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .ps-btn-group .ps-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <svg class="logo" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304.9 155.6">
+                <g fill="white">
+                    <path d="M70.2,9.2c7.1,6.1,10.6,14.7,10.6,25.8c0,11.6-3.6,20.6-10.7,26.9c-7.1,6.4-17.1,9.6-30,9.6H14.3v32.3H0.1V0h40.1C53.1,0,63.1,3.1,70.2,9.2z M60,52.8c4.7-3.9,7.1-9.7,7.1-17.3c0-7.4-2.4-13-7.1-16.8c-4.7-3.8-11.6-5.7-20.5-5.7l-25.2,0.1v45.6h25.2C48.5,58.6,55.3,56.7,60,52.8z"/>
+                    <path d="M164.9,103.9l-20.6-32.6c-2.4,0.2-4.3,0.3-5.8,0.3h-26.4v32.3H97.9V0h40.7c13.2,0,23.3,3,30.5,9.1c7.2,6.1,10.8,14.7,10.8,25.9c0,8.4-2,15.5-5.9,21.2c-3.9,5.7-9.5,9.9-16.8,12.5l24.2,35.2H164.9z M138.5,58.6c8.9,0,15.7-2,20.5-5.9c4.7-3.9,7.1-9.7,7.1-17.3c0-7.4-2.4-13-7.1-16.8c-4.7-3.8-11.6-5.7-20.5-5.7h-26.4v45.7H138.5z"/>
+                </g>
+            </svg>
+            <h1>Pro Sites Component Library</h1>
+            <p>A comprehensive collection of branded UI components</p>
+            <div style="margin-top: 24px;">
+                <span class="ps-badge ps-badge-primary">Version 1.0.0</span>
+                <span class="ps-badge ps-badge-accent">CSS Components</span>
+                <span class="ps-badge ps-badge-secondary">Pro Sites Brand</span>
+            </div>
+        </div>
+
+        <!-- Introduction -->
+        <p>This component library provides a complete set of reusable UI components styled with Pro Sites brand guidelines. All components follow accessibility standards and responsive design principles.</p>
+
+        <!-- BUTTONS -->
+        <div class="component-section">
+            <h2>🔘 Buttons</h2>
+            <p>Versatile button components with multiple variants and sizes.</p>
+
+            <h3>Primary Buttons</h3>
+            <div class="component-example">
+                <div class="ps-btn-group">
+                    <button class="ps-btn ps-btn-primary">Primary Button</button>
+                    <button class="ps-btn ps-btn-secondary">Secondary Button</button>
+                    <button class="ps-btn ps-btn-accent">Accent Button</button>
+                </div>
+            </div>
+            <code>&lt;button class="ps-btn ps-btn-primary"&gt;Primary Button&lt;/button&gt;</code>
+
+            <h3>Outline & Ghost Buttons</h3>
+            <div class="component-example">
+                <div class="ps-btn-group">
+                    <button class="ps-btn ps-btn-outline-primary">Outline Button</button>
+                    <button class="ps-btn ps-btn-ghost">Ghost Button</button>
+                </div>
+            </div>
+
+            <h3>Button Sizes</h3>
+            <div class="component-example">
+                <div class="ps-btn-group">
+                    <button class="ps-btn ps-btn-primary ps-btn-sm">Small</button>
+                    <button class="ps-btn ps-btn-primary">Medium</button>
+                    <button class="ps-btn ps-btn-primary ps-btn-lg">Large</button>
+                </div>
+            </div>
+
+            <h3>Disabled State</h3>
+            <div class="component-example">
+                <button class="ps-btn ps-btn-primary" disabled>Disabled Button</button>
+            </div>
+        </div>
+
+        <!-- CARDS -->
+        <div class="component-section">
+            <h2>🃏 Cards</h2>
+            <p>Flexible card components for displaying content with headers and footers.</p>
+
+            <div class="component-grid">
+                <div class="ps-card ps-card-primary">
+                    <div class="ps-card-header">
+                        <h4 class="ps-card-title">Primary Card</h4>
+                    </div>
+                    <div class="ps-card-body">
+                        <p class="ps-card-text">This is a primary card with Pro Sites blue accent. Perfect for highlighting key information.</p>
+                    </div>
+                    <div class="ps-card-footer">
+                        <button class="ps-btn ps-btn-primary ps-btn-sm">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="ps-card ps-card-secondary">
+                    <div class="ps-card-header">
+                        <h4 class="ps-card-title">Secondary Card</h4>
+                    </div>
+                    <div class="ps-card-body">
+                        <p class="ps-card-text">This is a secondary card with orange accent. Great for call-to-actions and urgent items.</p>
+                    </div>
+                    <div class="ps-card-footer">
+                        <button class="ps-btn ps-btn-secondary ps-btn-sm">Get Started</button>
+                    </div>
+                </div>
+
+                <div class="ps-card ps-card-accent">
+                    <div class="ps-card-header">
+                        <h4 class="ps-card-title">Accent Card</h4>
+                    </div>
+                    <div class="ps-card-body">
+                        <p class="ps-card-text">This is an accent card with green highlight. Ideal for success messages and positive content.</p>
+                    </div>
+                    <div class="ps-card-footer">
+                        <button class="ps-btn ps-btn-accent ps-btn-sm">Success!</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Highlight Card</h3>
+            <div class="ps-card ps-card-highlight" style="margin-top: 16px;">
+                <div class="ps-card-body">
+                    <h4 class="ps-card-title">Featured Content</h4>
+                    <p class="ps-card-text">This is a highlighted card with gradient background. Perfect for hero sections and featured content.</p>
+                    <button class="ps-btn ps-btn-primary" style="margin-top: 16px;">Explore Now</button>
+                </div>
+            </div>
+
+            <code style="display: block; margin-top: 16px;">&lt;div class="ps-card ps-card-primary"&gt;...&lt;/div&gt;</code>
+        </div>
+
+        <!-- ALERTS -->
+        <div class="component-section">
+            <h2>⚠️ Alerts</h2>
+            <p>Contextual alert messages for different scenarios.</p>
+
+            <div class="ps-alert ps-alert-success">
+                <span class="ps-alert-icon">✅</span>
+                <div class="ps-alert-content">
+                    <div class="ps-alert-title">Success!</div>
+                    <p class="ps-alert-text">Your changes have been saved successfully.</p>
+                </div>
+            </div>
+
+            <div class="ps-alert ps-alert-info">
+                <span class="ps-alert-icon">ℹ️</span>
+                <div class="ps-alert-content">
+                    <div class="ps-alert-title">Information</div>
+                    <p class="ps-alert-text">This is an informational message to help guide you.</p>
+                </div>
+            </div>
+
+            <div class="ps-alert ps-alert-warning">
+                <span class="ps-alert-icon">⚠️</span>
+                <div class="ps-alert-content">
+                    <div class="ps-alert-title">Warning</div>
+                    <p class="ps-alert-text">Please review your input before proceeding.</p>
+                </div>
+            </div>
+
+            <div class="ps-alert ps-alert-error">
+                <span class="ps-alert-icon">❌</span>
+                <div class="ps-alert-content">
+                    <div class="ps-alert-title">Error</div>
+                    <p class="ps-alert-text">An error occurred while processing your request.</p>
+                </div>
+            </div>
+
+            <code>&lt;div class="ps-alert ps-alert-success"&gt;...&lt;/div&gt;</code>
+        </div>
+
+        <!-- BADGES -->
+        <div class="component-section">
+            <h2>🏷️ Badges</h2>
+            <p>Small status indicators and labels.</p>
+
+            <div class="component-example">
+                <span class="ps-badge ps-badge-primary">Primary</span>
+                <span class="ps-badge ps-badge-secondary">Secondary</span>
+                <span class="ps-badge ps-badge-accent">Success</span>
+                <span class="ps-badge ps-badge-outline">Outline</span>
+            </div>
+
+            <code>&lt;span class="ps-badge ps-badge-primary"&gt;Primary&lt;/span&gt;</code>
+        </div>
+
+        <!-- FORMS -->
+        <div class="component-section">
+            <h2>📝 Forms</h2>
+            <p>Form elements with Pro Sites styling.</p>
+
+            <div class="component-example">
+                <div class="ps-form-group">
+                    <label class="ps-label" for="name">Full Name</label>
+                    <input type="text" id="name" class="ps-input" placeholder="Enter your name">
+                </div>
+
+                <div class="ps-form-group">
+                    <label class="ps-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="ps-input" placeholder="you@example.com">
+                </div>
+
+                <div class="ps-form-group">
+                    <label class="ps-label" for="message">Message</label>
+                    <textarea id="message" class="ps-textarea" placeholder="Type your message here"></textarea>
+                </div>
+
+                <div class="ps-form-group">
+                    <label class="ps-label">
+                        <input type="checkbox" class="ps-checkbox">
+                        I agree to the terms and conditions
+                    </label>
+                </div>
+
+                <button class="ps-btn ps-btn-primary">Submit Form</button>
+            </div>
+
+            <code>&lt;input type="text" class="ps-input" placeholder="Enter text"&gt;</code>
+        </div>
+
+        <!-- PROGRESS BARS -->
+        <div class="component-section">
+            <h2>📊 Progress Bars</h2>
+            <p>Visual progress indicators.</p>
+
+            <div class="component-example">
+                <div class="ps-progress">
+                    <div class="ps-progress-bar" style="width: 75%;"></div>
+                </div>
+                <p style="margin-top: 8px; font-size: 14px;">Primary Progress (75%)</p>
+
+                <div class="ps-progress" style="margin-top: 16px;">
+                    <div class="ps-progress-bar ps-progress-bar-accent" style="width: 60%;"></div>
+                </div>
+                <p style="margin-top: 8px; font-size: 14px;">Success Progress (60%)</p>
+
+                <div class="ps-progress" style="margin-top: 16px;">
+                    <div class="ps-progress-bar ps-progress-bar-secondary" style="width: 40%;"></div>
+                </div>
+                <p style="margin-top: 8px; font-size: 14px;">Warning Progress (40%)</p>
+            </div>
+
+            <code>&lt;div class="ps-progress"&gt;&lt;div class="ps-progress-bar" style="width: 75%;"&gt;&lt;/div&gt;&lt;/div&gt;</code>
+        </div>
+
+        <!-- COLOR PALETTE -->
+        <div class="component-section">
+            <h2>🎨 Color Palette</h2>
+            <p>Official Pro Sites brand colors.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 16px;">
+                <div style="text-align: center;">
+                    <div style="height: 80px; background: #0052CC; border-radius: 8px; margin-bottom: 8px;"></div>
+                    <strong>Primary</strong><br>
+                    <code>#0052CC</code>
+                </div>
+                <div style="text-align: center;">
+                    <div style="height: 80px; background: #FF5630; border-radius: 8px; margin-bottom: 8px;"></div>
+                    <strong>Secondary</strong><br>
+                    <code>#FF5630</code>
+                </div>
+                <div style="text-align: center;">
+                    <div style="height: 80px; background: #36B37E; border-radius: 8px; margin-bottom: 8px;"></div>
+                    <strong>Accent</strong><br>
+                    <code>#36B37E</code>
+                </div>
+                <div style="text-align: center;">
+                    <div style="height: 80px; background: #1A1A1A; border-radius: 8px; margin-bottom: 8px;"></div>
+                    <strong>Dark</strong><br>
+                    <code>#1A1A1A</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- USAGE GUIDE -->
+        <div class="component-section">
+            <h2>📖 Usage Guide</h2>
+            <p>To use these components in your project:</p>
+
+            <div class="ps-alert ps-alert-info">
+                <span class="ps-alert-icon">💡</span>
+                <div class="ps-alert-content">
+                    <div class="ps-alert-title">Quick Start</div>
+                    <p class="ps-alert-text">
+                        1. Include the CSS from this file<br>
+                        2. Use the class names shown in examples<br>
+                        3. Customize CSS variables as needed
+                    </p>
+                </div>
+            </div>
+
+            <h3>Example Implementation</h3>
+            <pre style="background: #F5F5F5; padding: 16px; border-radius: 8px; overflow-x: auto;"><code>&lt;!-- Include Pro Sites Styles --&gt;
+&lt;link rel="stylesheet" href="pro-sites-components.css"&gt;
+
+&lt;!-- Use Components --&gt;
+&lt;button class="ps-btn ps-btn-primary"&gt;Click Me&lt;/button&gt;
+
+&lt;div class="ps-card ps-card-primary"&gt;
+  &lt;div class="ps-card-body"&gt;
+    &lt;h3 class="ps-card-title"&gt;Card Title&lt;/h3&gt;
+    &lt;p class="ps-card-text"&gt;Card content goes here&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <!-- Footer -->
+        <div class="hero-banner" style="margin-top: 48px;">
+            <h3 style="color: white;">Ready to Build with Pro Sites Components?</h3>
+            <p>Copy the CSS from this file and start building beautiful, branded interfaces.</p>
+            <div style="margin-top: 24px;">
+                <button class="ps-btn ps-btn-primary" onclick="alert('Component library ready to use!')">Get Started</button>
+                <button class="ps-btn ps-btn-outline-primary" style="background: transparent; border-color: white; color: white;" onclick="window.open('https://www.pro-sites.com.au', '_blank')">Visit Pro Sites</button>
+            </div>
+            <p style="margin-top: 24px; font-size: 14px; opacity: 0.8;">© 2025 Pro Sites. Professional Web Development & Design.</p>
+        </div>
+    </div>
+</body>
+</html>
